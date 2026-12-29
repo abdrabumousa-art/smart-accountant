@@ -11,19 +11,22 @@ jobs:
   extract:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Extract project
         run: |
           mkdir -p /tmp/project
           unzip -q ai_accountant_online_deploy_v5_1.zip -d /tmp/project
+          test -d /tmp/project/ai_accountant_work
           cp -a /tmp/project/ai_accountant_work/. .
-          rm -rf /tmp/project ai_accountant_online_deploy_v5_1.zip
+          rm -rf /tmp/project
+          rm -f ai_accountant_online_deploy_v5_1.zip
 
       - name: Save extracted files
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Smart Accountant Bot"
+          git config user.email "bot@example.com"
           git add -A
           git commit -m "Extract Smart Accountant V5.1"
           git push
